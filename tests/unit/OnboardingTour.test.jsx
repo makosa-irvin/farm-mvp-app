@@ -125,3 +125,21 @@ describe('OnboardingTour', () => {
     expect(onNavigate).toHaveBeenLastCalledWith('dashboard');
   });
 });
+
+describe('desktop tour', () => {
+  it('can finish without requiring the hidden mobile More menu', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    try {
+      render(<OnboardingTour farm={farm} onNavigate={vi.fn()} onReset={farm.resetTutorialData} />);
+      fireEvent.click(screen.getByRole('button', { name: /start the tour/i }));
+      for (let i = 1; i < steps.length - 1; i += 1) {
+        fireEvent.click(screen.getByRole('button', { name: 'Next', exact: true }));
+      }
+      fireEvent.click(screen.getByRole('button', { name: /start using mazaosmart/i }));
+      expect(localStorage.getItem(STORAGE_KEY)).toBe('true');
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});

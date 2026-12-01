@@ -85,15 +85,18 @@ export default function Dashboard({ units, logs, expenses, inventory = [], inven
     .filter(({ produced }) => produced > 0);
 
   return (
-    <div className="space-y-6">
-      <section>
-        <div className="font-display text-2xl font-semibold">Good day 👋</div>
-        <div className="mt-1 text-sm" style={{ color: 'var(--ink-soft)' }}>
-          Here is what you need to know about your farm today.
+    <div className="dashboard-layout">
+      <section className="dashboard-intro">
+        <div>
+          <h1 className="font-display text-3xl font-semibold">Your farm at a glance</h1>
+          <p className="mt-2 text-sm" style={{ color: 'var(--ink-soft)' }}>
+            A little clarity for the day ahead.
+          </p>
         </div>
+        <div className="dashboard-date">{new Date().toLocaleDateString('en-KE', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
       </section>
 
-      <section className="rounded-2xl p-5" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
+      <section className="dashboard-hero rounded-2xl p-5" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
         <div className="text-xs font-medium uppercase tracking-wide" style={{ color: 'var(--ink-soft)' }}>
           How is the farm doing?
         </div>
@@ -119,9 +122,9 @@ export default function Dashboard({ units, logs, expenses, inventory = [], inven
         </div>
       </section>
 
-      <section>
-        <div className="font-display text-lg font-semibold">Today</div>
-        <div className="grid grid-cols-2 gap-3 mt-3">
+      <section className="dashboard-today-section">
+        <h2 className="font-display text-lg font-semibold">Today</h2>
+        <div className="dashboard-today">
           {singleTypeToday ? (
             <TodayCard
               icon={Egg}
@@ -149,8 +152,8 @@ export default function Dashboard({ units, logs, expenses, inventory = [], inven
       </section>
 
       {productionByUnit.length > 0 && (
-        <section>
-          <div className="font-display text-lg font-semibold">Production this week</div>
+        <section className="dashboard-production">
+          <h2 className="font-display text-lg font-semibold">Production this week</h2>
           <div className="space-y-2 mt-3">
             {productionByUnit.slice(0, 4).map(({ unit, produced }) => {
               const Icon = PRODUCE_ICONS[unit.type] || Package;
@@ -186,7 +189,7 @@ export default function Dashboard({ units, logs, expenses, inventory = [], inven
         </section>
       )}
 
-      <section className="rounded-2xl p-5" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
+      <section className="dashboard-money rounded-2xl p-5" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
         <div className="font-display text-lg font-semibold">Money this month</div>
         <div className="grid grid-cols-2 gap-4 mt-3">
           <div>
@@ -220,9 +223,9 @@ export default function Dashboard({ units, logs, expenses, inventory = [], inven
         </button>
       </section>
 
-      <section className="rounded-2xl p-5" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
+      <section className="dashboard-actions rounded-2xl p-5" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
         <div className="font-display text-lg font-semibold">What do you want to record?</div>
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-3">
           <button
             type="button"
             onClick={() => goTo('log')}
@@ -260,7 +263,7 @@ export default function Dashboard({ units, logs, expenses, inventory = [], inven
 // One of the four small stat tiles in the "Today" section.
 function TodayCard({ icon: Icon, label, value, sub }) {
   return (
-    <div className="rounded-2xl p-4" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
+    <div className="dashboard-metric rounded-2xl p-4" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
       <Icon size={17} style={{ color: 'var(--forest)' }} />
       <div className="text-xs mt-2" style={{ color: 'var(--ink-soft)' }}>
         {label}

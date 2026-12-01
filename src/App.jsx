@@ -57,7 +57,7 @@ export default function App() {
         Skip to main content
       </a>
       <Header tabs={TABS} activeTab={tab} onSelectTab={setTab} />
-      <div className="mx-auto max-w-6xl px-4 pt-3 sm:px-6 flex flex-wrap justify-end gap-2">
+      <div className="app-status-bar">
         <OfflineStatus />
         <PWAStatus lastSavedAt={lastSavedAt} />
       </div>

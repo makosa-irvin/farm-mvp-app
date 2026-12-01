@@ -278,6 +278,10 @@ export default function DailyLogView({ units, logs, inventory = [], getBalance, 
 
   return (
     <div className="space-y-6">
+      <section className="page-heading">
+        <h1 className="font-display">Daily farm log</h1>
+        <p>Record production, supplies used, and what happened to your produce.</p>
+      </section>
       <div>
         <FieldLabel>Farm group</FieldLabel>
         <div className="flex gap-2 flex-wrap">
@@ -382,7 +386,7 @@ export default function DailyLogView({ units, logs, inventory = [], getBalance, 
               {stock.rows.map((row) => {
                 const item = inventory.find((i) => i.id === row.itemId);
                 return (
-                  <div key={row.key} className="flex gap-2 items-start">
+                  <div key={row.key} className="stock-use-row flex gap-2 items-start">
                     <select value={row.itemId} onChange={(e) => updateStockRow(row.key, 'itemId', e.target.value)} aria-label="Stock item" className={`${inputClass} flex-1`} style={inputStyle}>
                       {inventory.length === 0 ? (
                         <option value="">Add a stock item in Inventory first</option>

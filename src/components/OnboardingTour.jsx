@@ -137,6 +137,15 @@ const steps = [
 export default function OnboardingTour({ farm, onNavigate, onReset }) {
   const [open, setOpen] = useState(() => localStorage.getItem(STORAGE_KEY) !== 'true');
   const [step, setStep] = useState(0);
+  const [mobileTour, setMobileTour] = useState(() => window.matchMedia?.('(max-width: 639px)').matches ?? true);
+
+  useEffect(() => {
+    const query = window.matchMedia?.('(max-width: 639px)');
+    if (!query) return undefined;
+    const onChange = () => setMobileTour(query.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
   const [examplesReady, setExamplesReady] = useState(false);
 
   useEffect(() => {
@@ -152,7 +161,8 @@ export default function OnboardingTour({ farm, onNavigate, onReset }) {
 
   useEffect(() => {
     if (!open || !steps[step].target) return undefined;
-    const target = document.querySelector(`[data-tour="${steps[step].target}"]`);
+    const targetName = mobileTour ? steps[step].target : steps[step].target.replace(/^(nav-|more-)/, 'desktop-');
+    const target = document.querySelector(`[data-tour="${targetName}"]`);
     if (!target) return undefined;
     const previous = { boxShadow: target.style.boxShadow, position: target.style.position, zIndex: target.style.zIndex };
     target.classList.add('mazao-tour-target');
@@ -161,7 +171,7 @@ export default function OnboardingTour({ farm, onNavigate, onReset }) {
     target.style.zIndex = '110';
     target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
     const onClick = () => {
-      if (steps[step].mode !== 'tap') return;
+      if (!mobileTour || steps[step].mode !== 'tap') return;
       window.setTimeout(() => {
         const nextStep = step + 1;
         if (nextStep < steps.length) {
@@ -178,12 +188,23 @@ export default function OnboardingTour({ farm, onNavigate, onReset }) {
       target.style.zIndex = previous.zIndex;
       target.removeEventListener('click', onClick);
     };
-  }, [open, step, onNavigate]);
+  }, [open, step, onNavigate, mobileTour]);
 
   if (!open) return null;
   const current = steps[step];
   const Icon = current.icon;
-  const menuStep = current.target?.startsWith('more-');
+  const menuStep = mobileTour && current.target?.startsWith('more-');
+  const requiresTap = mobileTour && current.mode === 'tap';
+  const desktopBodies = {
+    'nav-more': 'Use the farm navigation to explore your records. Choose Next to continue through the example.',
+    'more-units': 'Farm groups are the flocks, herds, or plots you manage. The example group shows how your records are organised.',
+    'nav-inventory': 'Stock is what you keep on the farm, such as feed, seed, fertilizer, or medicine. Record purchases and usage here.',
+    'nav-expenses': 'Record what you paid and what it was for. You can link purchases to farm groups and stock items.',
+    'nav-log': 'The daily log is your farm notebook. Record production, stock used, and what happened to your produce.',
+    'more-analytics': 'Analytics turns your records into trends and comparisons. Explore the example, then choose Next.',
+    'more-reports': 'Reports bring important farm numbers together in one place. Explore the example, then choose Next.',
+    'more-settings': 'Use Settings to export a backup, restore records, or change the text size.',
+  };
 
   function finish(completed = false) {
     onReset();
@@ -244,7 +265,7 @@ export default function OnboardingTour({ farm, onNavigate, onReset }) {
               {current.title}
             </h2>
             <p className="text-[11px] sm:text-sm leading-4 sm:leading-5 mt-1" style={{ color: 'var(--ink-soft)' }}>
-              {current.body}
+              {mobileTour ? current.body : desktopBodies[current.target] || current.body}
             </p>
           </div>
         </div>
@@ -283,16 +304,10 @@ export default function OnboardingTour({ farm, onNavigate, onReset }) {
             <button
               type="button"
               onClick={next}
-              disabled={current.mode === 'tap'}
+              disabled={requiresTap}
               className="btn-primary rounded-xl px-3.5 py-2 text-[11px] sm:text-sm inline-flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-default"
             >
-              {current.mode === 'tap'
-                ? current.targetLabel
-                : current.mode === 'finish'
-                  ? current.targetLabel
-                  : step === 0
-                    ? 'Start the tour'
-                    : 'Next'}
+              {requiresTap ? current.targetLabel : current.mode === 'finish' ? current.targetLabel : step === 0 ? 'Start the tour' : 'Next'}
               {current.mode !== 'finish' && <ArrowRight size={14} />}
             </button>
           </div>

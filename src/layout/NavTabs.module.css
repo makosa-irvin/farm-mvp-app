@@ -13,3 +13,30 @@
   color: #fff;
   border: 1px solid var(--forest);
 }
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tab:hover {
+  background: var(--forest-tint);
+  color: var(--forest-dark);
+}
+.tabActive:hover {
+  background: var(--forest-dark);
+  color: #fff;
+}
+@media (min-width: 1024px) {
+  .navigation {
+    flex-direction: column;
+    gap: 7px;
+  }
+  .navigation .tab {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 12px;
+    gap: 12px;
+    text-align: left;
+  }
+}
