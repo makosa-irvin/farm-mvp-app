@@ -120,3 +120,16 @@ A passing build is not proof that the application is correct. Browser behavior, 
 This document describes current product direction, not an issue tracker. Historical implementation notes belong in commit history or pull requests unless they explain a constraint that still affects current engineering decisions.
 
 When the product or architecture changes, update this document and the README in the same change. Remove obsolete roadmap items rather than leaving completed work mixed with future work.
+
+## Responsive application layout
+
+Phones below 640px use persistent bottom navigation and single-column forms.
+Tablet navigation wraps across rows. At 1024px and above, navigation moves to
+a fixed sidebar and content uses the remaining screen width. Dashboard metrics
+use four columns on desktop and two on phones. Stock and expense histories
+become labelled record cards on phones, with notifications above the bottom
+navigation. The guided tour supports desktop Next controls as well as mobile
+navigation targets.
+
+Stock update selection follows the available inventory items, including when
+the first item is added without leaving the Stock screen.

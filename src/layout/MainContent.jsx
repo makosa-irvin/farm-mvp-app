@@ -13,7 +13,7 @@ import FarmAlerts from '../components/FarmAlerts.jsx';
 
 export default function MainContent({ tab, farm, setTab }) {
   return (
-    <main id="main-content" tabIndex="-1" className="px-5 pt-6 max-w-3xl mx-auto">
+    <main id="main-content" tabIndex="-1" className="app-main" data-view={tab}>
       {tab === 'dashboard' && (
         <div className="space-y-5">
           <FarmAlerts units={farm.units} logs={farm.logs} inventory={farm.inventory} inventoryMoves={farm.inventoryMoves} goTo={setTab} />

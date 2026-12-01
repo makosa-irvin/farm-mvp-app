@@ -48,3 +48,6 @@
 .tag-chip:hover:not(.active) {
   border-color: var(--forest);
 }
+
+.tag-chip { max-width: 100%; min-height: 44px; }
+.tag-chip span { min-width: 0; overflow-wrap: anywhere; text-align: left; }

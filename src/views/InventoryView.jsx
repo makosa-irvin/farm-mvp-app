@@ -64,7 +64,10 @@ export default function InventoryView({
   const [editingItemId, setEditingItemId] = useState(null);
 
   // --- "update your stock" form state ---
-  const [moveItemId, setMoveItemId] = useState(inventory[0]?.id || '');
+  const [selectedMoveItemId, setMoveItemId] = useState(inventory[0]?.id || '');
+  // A newly added first item must be selected in state as well as visually.
+  // Also recover when the selected item is removed while this view is open.
+  const moveItemId = inventory.some((item) => item.id === selectedMoveItemId) ? selectedMoveItemId : inventory[0]?.id || '';
   const [moveType, setMoveType] = useState('purchase');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [moveQty, setMoveQty] = useState('');
@@ -227,6 +230,10 @@ export default function InventoryView({
 
   return (
     <div className="space-y-6">
+      <section className="page-heading">
+        <h1 className="font-display">Stock &amp; supplies</h1>
+        <p>See what you have, record what changes, and know when to restock.</p>
+      </section>
       <form
         onSubmit={addItem}
         className="rounded-2xl p-5 space-y-4"
@@ -334,11 +341,11 @@ export default function InventoryView({
             return (
               <div
                 key={item.id}
-                className="rounded-2xl px-5 py-4 flex items-center justify-between gap-4"
+                className="stock-item rounded-2xl px-5 py-4 gap-4"
                 style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 font-medium">
+                  <div className="stock-item-name flex items-center gap-2 font-medium">
                     <Boxes size={15} style={{ color: 'var(--forest)' }} />
                     {item.name}
                     {low && (
@@ -355,7 +362,7 @@ export default function InventoryView({
                     {item.category} · usually {fmtMoney(item.unitCost || 0, 2)} / {item.unit}
                   </div>
                 </div>
-                <div className="text-right font-mono">
+                <div className="stock-item-balance text-right font-mono">
                   <div className="text-lg font-semibold">
                     {fmtNum(balance, 1)} {item.unit}
                   </div>
@@ -637,15 +644,17 @@ export default function InventoryView({
                 const item = inventory.find((i) => i.id === m.itemId);
                 return (
                   <tr key={m.id} className="font-mono">
-                    <td className="px-5 py-2.5" style={{ color: 'var(--ink-soft)' }}>
+                    <td data-label="Date" className="px-5 py-2.5" style={{ color: 'var(--ink-soft)' }}>
                       {m.date}
                     </td>
-                    <td className="px-3 py-2.5 font-sans">{item?.name || 'Removed item'}</td>
-                    <td className="px-3 py-2.5 text-right">
+                    <td data-label="Item" className="px-3 py-2.5 font-sans">
+                      {item?.name || 'Removed item'}
+                    </td>
+                    <td data-label="Change" className="px-3 py-2.5 text-right">
                       {m.type === 'in' ? '+' : '-'}
                       {fmtNum(m.quantity, 1)} {m.unit}
                     </td>
-                    <td className="px-3 py-2.5 font-sans" style={{ color: 'var(--ink-soft)' }}>
+                    <td data-label="Source" className="px-3 py-2.5 font-sans" style={{ color: 'var(--ink-soft)' }}>
                       {m.source === 'daily-log'
                         ? 'Daily log'
                         : transactionTypes.find((t) => t.value === m.transactionType)?.label || (m.expenseId ? 'Linked expense' : 'Manual')}

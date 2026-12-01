@@ -1,40 +1,122 @@
 .header {
-  background: var(--bg);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
-
-.title {
-  color: var(--ink);
+.topBar {
+  min-height: 88px;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
-.subtitle {
-  color: var(--ink-soft);
-}
-
 .titleButton {
-  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--forest-dark);
   border: 0;
   background: transparent;
-  padding: 0;
-  margin: 0;
   cursor: pointer;
   text-align: left;
+  min-width: 0;
 }
-
-.titleButton:hover {
-  color: var(--forest);
+.brandIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--forest);
+  color: white;
 }
-
-.titleButton:focus-visible {
-  outline: 2px solid var(--forest);
-  outline-offset: 4px;
-  border-radius: 4px;
+.tagline {
+  display: block;
+  margin-top: 7px;
+  font:
+    400 12px/1.3 'Inter',
+    sans-serif;
+  color: var(--ink-soft);
 }
-
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.desktopNavigation {
+  display: none;
+}
+.navCaption,
+.navNote {
+  display: none;
+}
 .mobileNav {
   display: none;
 }
 
+@media (min-width: 640px) and (max-width: 1023px) {
+  .desktopNavigation {
+    display: block;
+    padding: 0 24px 12px;
+  }
+}
+@media (min-width: 1024px) {
+  .desktopNavigation {
+    position: fixed;
+    top: 88px;
+    bottom: 0;
+    left: 0;
+    width: 224px;
+    padding: 26px 16px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    border-right: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .navCaption {
+    display: block;
+    padding: 0 14px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+  }
+  .navNote {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: auto;
+    padding: 24px 12px 0;
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .navNote svg {
+    flex-shrink: 0;
+    color: var(--forest);
+  }
+}
 @media (max-width: 639px) {
+  .topBar {
+    min-height: 78px;
+    padding: 14px 16px;
+    gap: 8px;
+  }
+  .titleButton {
+    gap: 9px;
+    font-size: 1.35rem;
+  }
+  .brandIcon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+  .tagline {
+    font-size: 10px;
+    margin-top: 5px;
+  }
   .mobileNav {
     position: fixed;
     left: 0;
@@ -42,60 +124,54 @@
     bottom: 0;
     z-index: 50;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 2px;
     padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
-    background: color-mix(in srgb, var(--surface) 96%, transparent);
+    background: var(--surface);
     border-top: 1px solid var(--line);
-    box-shadow: 0 -8px 24px rgba(38, 43, 31, 0.08);
-    backdrop-filter: blur(14px);
+    box-shadow: 0 -4px 24px rgba(38, 43, 31, 0.06);
   }
-
   .mobileNavItem {
-    min-width: 44px;
+    width: 100%;
+    min-width: 0;
     min-height: 48px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 4px;
     border: 0;
     border-radius: 12px;
     background: transparent;
     color: var(--ink-soft);
     font-size: 11px;
     font-weight: 600;
-    text-decoration: none;
+    cursor: pointer;
   }
-
   .mobileNavItemActive {
     color: var(--forest);
     background: var(--forest-tint);
   }
-
   .moreMenu {
     position: relative;
+    min-width: 0;
   }
-
-  .moreMenu > button {
-    cursor: pointer;
-  }
-
   .morePopover {
     position: absolute;
-    right: 4px;
-    bottom: 58px;
-    min-width: 190px;
-    padding: 6px;
+    right: 0;
+    bottom: 62px;
+    width: min(240px, calc(100vw - 32px));
+    max-height: calc(100dvh - 180px);
+    overflow-y: auto;
+    padding: 8px;
     border: 1px solid var(--line);
     border-radius: 16px;
     background: var(--surface);
     box-shadow: 0 14px 36px rgba(38, 43, 31, 0.16);
   }
-
   .moreItem {
     width: 100%;
-    min-height: 44px;
+    min-height: 46px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -106,10 +182,18 @@
     color: var(--ink);
     text-align: left;
     font-size: 14px;
+    cursor: pointer;
   }
-
   .moreItem:hover,
   .moreItem:focus-visible {
     background: var(--bg);
   }
+}
+
+.titleButton > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.headerActions {
+  flex-shrink: 0;
 }

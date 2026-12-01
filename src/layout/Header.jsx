@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { RefreshCw, MoreHorizontal, Search } from 'lucide-react';
+import { RefreshCw, MoreHorizontal, Search, Sprout } from 'lucide-react';
 import NavTabs from './NavTabs.jsx';
 import styles from './Header.module.css';
 
@@ -59,13 +59,12 @@ export default function Header({ tabs, activeTab, onSelectTab }) {
 
     setIsMenuOpen(false);
     onSelectTab(searchTab.value);
-  } 
+  }
 
   return (
     <>
-      <header className={`sticky top-0 z-20 px-5 pt-5 pb-3 ${styles.header}`}>
-        <div className="flex items-baseline justify-between gap-3">
-          
+      <header className={`sticky top-0 z-20 ${styles.header}`}>
+        <div className={styles.topBar}>
           <button
             type="button"
             onClick={goHome}
@@ -73,32 +72,33 @@ export default function Header({ tabs, activeTab, onSelectTab }) {
             aria-label="Go to home"
             title="Home"
           >
-            Mazaosmart
+            <span className={styles.brandIcon}>
+              <Sprout size={23} aria-hidden="true" />
+            </span>
+            <span>
+              Mazaosmart<span className={styles.tagline}>Smart farm records &amp; decisions</span>
+            </span>
           </button>
-          <button
-            type="button"
-            onClick={openSearch}
-            className="btn-ghost rounded-xl p-2.5 shrink-0"
-            aria-label="Search"
-            title="Search"
-          >
-            <Search size={21} strokeWidth={2.25} />
-          </button>
-          <div className={`text-xs mt-1 truncate hidden sm:block ${styles.subtitle}`}>Smart farm records &amp; decisions</div>
+          <div className={styles.headerActions}>
+            <button type="button" onClick={openSearch} className="btn-ghost rounded-xl p-2.5 shrink-0" aria-label="Search" title="Search">
+              <Search size={21} strokeWidth={2.25} />
+            </button>
+            <button
+              onClick={() => window.location.reload()}
+              className="btn-ghost hidden sm:flex rounded-xl px-3 py-2 text-sm items-center gap-2 shrink-0"
+              title="Refresh the app. Saved records remain in this browser."
+            >
+              <RefreshCw size={15} /> Refresh
+            </button>
+          </div>
         </div>
-        <button
-          onClick={() => window.location.reload()}
-          className="btn-ghost hidden sm:flex rounded-xl px-3 py-2 text-sm items-center gap-2 shrink-0"
-          title="Refresh the app. Saved records remain in this browser."
-        >
-          <RefreshCw size={15} /> Refresh
-        </button>
-      
-        <div className="mt-1 sm:hidden">
-          <div className={`text-xs truncate ${styles.subtitle}`}>Smart farm records &amp; decisions</div>
-        </div>
-        <div className="mt-4 hidden sm:block">
+        <div className={styles.desktopNavigation}>
+          <div className={styles.navCaption}>YOUR FARM</div>
           <NavTabs tabs={tabs} activeTab={activeTab} onSelect={onSelectTab} />
+          <div className={styles.navNote}>
+            <Sprout size={18} />
+            <span>A clearer picture of your farm, one record at a time.</span>
+          </div>
         </div>
       </header>
 

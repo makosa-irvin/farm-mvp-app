@@ -278,19 +278,21 @@ export default function ExpensesView({ units, inventory = [], expenses, onAdd, o
                       onClick={() => setExpandedId(isExpanded ? null : expense.id)}
                       style={{ background: isExpanded ? 'var(--surface-alt)' : undefined }}
                     >
-                      <td className="px-5 py-2.5" style={{ color: 'var(--ink-soft)' }}>
+                      <td data-label="Date" className="px-5 py-2.5" style={{ color: 'var(--ink-soft)' }}>
                         {expense.date}
                       </td>
-                      <td className="px-3 py-2.5 font-sans">
+                      <td data-label="Category" className="px-3 py-2.5 font-sans">
                         <span className="inline-flex items-center gap-1.5">
                           {expense.nonCash && <PackageMinus size={13} style={{ color: 'var(--rust)' }} />}
                           {expenseLabel(expense)}
                         </span>
                       </td>
-                      <td className="px-3 py-2.5 font-sans" style={{ color: 'var(--ink-soft)' }}>
+                      <td data-label="Farm group" className="px-3 py-2.5 font-sans" style={{ color: 'var(--ink-soft)' }}>
                         {unit ? unit.name : <span style={{ color: 'var(--amber)' }}>Shared farm cost</span>}
                       </td>
-                      <td className="px-3 py-2.5 text-right">{fmtMoney(expense.amount)}</td>
+                      <td data-label="Amount" className="px-3 py-2.5 text-right">
+                        {fmtMoney(expense.amount)}
+                      </td>
                       <td className="px-5 py-2.5 text-right">
                         <div className="flex justify-end items-center gap-1">
                           {hasDetail && (isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />)}

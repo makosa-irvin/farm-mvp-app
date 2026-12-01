@@ -67,3 +67,15 @@
     padding-bottom: 2px;
   }
 }
+
+@media (max-width: 639px) {
+  .ledger-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--ink-soft);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+}

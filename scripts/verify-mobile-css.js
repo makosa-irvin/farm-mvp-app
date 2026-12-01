@@ -39,7 +39,7 @@ const CHECKS = [
   },
   {
     name: 'mobile media query breakpoint exists',
-    pattern: /@media \(max-width:\s*639px\)/,
+    pattern: /@media\s*\(max-width:\s*639px\)/,
     ifMissing:
       'None of the mobile-only styles (bottom nav, safe-area padding, touch targets, single-column forms) will apply on a real phone.',
   },

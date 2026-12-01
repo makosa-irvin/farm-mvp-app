@@ -117,10 +117,6 @@ button[class*='hover:bg-black/5'] {
     min-height: 46px;
   }
 
-  .farm-app table.ledger-table {
-    min-width: 620px;
-  }
-
   .farm-app main {
     padding-left: 16px;
     padding-right: 16px;
@@ -131,5 +127,235 @@ button[class*='hover:bg-black/5'] {
   .farm-app * {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* Keep the shared shell and record screens within their grid tracks. Native
+   date inputs and long product names must not widen the phone viewport. */
+.farm-app {
+  --bg: #f5f7f3;
+  --forest: #315b45;
+  --forest-dark: #234632;
+}
+.farm-app *,
+.farm-app *::before,
+.farm-app *::after {
+  box-sizing: border-box;
+}
+.farm-app svg {
+  flex-shrink: 0;
+}
+.farm-app input,
+.farm-app select,
+.farm-app textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+.farm-app button {
+  touch-action: manipulation;
+}
+.app-main,
+.app-status-bar {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+.app-main {
+  padding-top: 24px;
+  padding-bottom: 40px;
+  outline: none;
+}
+.app-main > *,
+.app-main .grid > *,
+.app-main form > * {
+  min-width: 0;
+}
+.app-main .font-display {
+  overflow-wrap: anywhere;
+}
+.app-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+  color: var(--ink-soft);
+}
+.app-toast {
+  bottom: 24px;
+  max-width: calc(100vw - 32px);
+  width: max-content;
+}
+.page-heading {
+  margin-bottom: 24px;
+}
+.page-heading h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.page-heading p {
+  color: var(--ink-soft);
+  margin-top: 8px;
+  font-size: 0.875rem;
+  max-width: 65ch;
+}
+.dashboard-layout {
+  display: grid;
+  gap: 24px;
+}
+.dashboard-layout > * {
+  min-width: 0;
+}
+.dashboard-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.dashboard-date {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+.dashboard-today {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 14px;
+}
+.dashboard-metric {
+  overflow-wrap: anywhere;
+}
+.stock-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+.stock-item-name {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.stock-item-balance {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1024px) {
+  .app-main,
+  .app-status-bar {
+    width: calc(100% - 224px);
+    margin-left: 224px;
+    max-width: none;
+    padding-inline: clamp(28px, 4vw, 64px);
+  }
+  .app-main > * {
+    max-width: 1400px;
+    margin-inline: auto;
+  }
+  .dashboard-layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .dashboard-intro,
+  .dashboard-today-section,
+  .dashboard-actions {
+    grid-column: 1 / -1;
+  }
+  .dashboard-today {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dashboard-production {
+    grid-column: 1;
+  }
+  .dashboard-money {
+    grid-column: 1 / -1;
+  }
+  .dashboard-production + .dashboard-money {
+    grid-column: 2;
+  }
+  .dashboard-hero {
+    grid-column: 1 / -1;
+  }
+  .app-main[data-view='units'] > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+  .app-main[data-view='units'] > div > * {
+    margin-top: 0;
+    min-width: 0;
+  }
+  .app-main[data-view='units'] > div > section {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 639px) {
+  .app-main,
+  .app-status-bar {
+    padding-inline: 16px;
+  }
+  .app-main {
+    padding-top: 22px;
+    padding-bottom: 24px;
+  }
+  .app-status-bar {
+    justify-content: flex-start;
+    gap: 6px 12px;
+  }
+  .app-status-bar > div:last-child {
+    font-size: 11px;
+  }
+  .app-toast {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+  .dashboard-layout {
+    gap: 20px;
+  }
+  .dashboard-intro {
+    gap: 8px;
+  }
+  .dashboard-metric {
+    padding: 14px;
+  }
+  .dashboard-metric .font-mono {
+    font-size: 1rem;
+  }
+  .stock-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .stock-item > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .stock-item-balance {
+    text-align: left;
+  }
+  .stock-item > div:last-child {
+    justify-self: end;
+  }
+  .farm-app table.ledger-table {
+    min-width: 0;
+  }
+  .farm-app .ledger-table tr {
+    padding: 14px 16px;
+  }
+  .farm-app .ledger-table td {
+    padding: 4px 0;
+  }
+  .farm-app .ledger-table td.text-right {
+    text-align: left;
+  }
+  .farm-app .ledger-table td:last-child > div {
+    justify-content: flex-end;
+  }
+  .stock-use-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+  .stock-use-row select {
+    grid-column: 1 / -1;
+  }
+  .stock-use-row input {
+    width: 100% !important;
   }
 }

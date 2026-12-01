@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, CloudOff, RefreshCw } from 'lucide-react';
+import { CheckCircle2, CloudOff } from 'lucide-react';
 
 // The app is currently local-first. This indicator deliberately avoids
 // claiming cloud synchronization that does not exist yet. It tells the
@@ -22,14 +22,14 @@ export default function OfflineStatus() {
   return (
     <div
       className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs"
-      title={online ? 'Your changes are saved on this phone' : 'You are offline. Your changes are saved on this phone.'}
+      title="Farm records are stored in this browser. Export a backup from Settings to keep a separate copy."
       style={{
         background: online ? 'var(--forest-tint)' : 'var(--amber-tint)',
         color: online ? 'var(--forest-dark)' : 'var(--amber)',
       }}
     >
       {online ? <CheckCircle2 size={13} /> : <CloudOff size={13} />}
-      <span>{online ? 'Saved on phone' : 'Offline · saved on phone'}</span>
+      <span>{online ? 'Stored on this device' : 'Offline · local records'}</span>
     </div>
   );
 }
